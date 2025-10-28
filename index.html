@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <title>RAMCO Workshop Management</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://vazir-font.com/font-face.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+</head>
+<body dir="ltr">
+
+<div class="container">
+
+  <nav class="widescreenNav">
+    <button onclick="showSection('cost')">
+      <iconify-icon icon="streamline-ultimate:tag-dollar-bold" width="18" height="18"></iconify-icon>
+      <span>Cost estimate</span>
+    </button>
+    <button onclick="showSection('customers')">
+      <iconify-icon icon="solar:user-bold" width="24" height="24"></iconify-icon>
+      <span>Customers</span>
+    </button>
+    <button onclick="showSection('inventory')">
+      <iconify-icon icon="bi:house-add-fill" width="24" height="24"></iconify-icon>
+      <span>Warehouse</span>
+    </button>
+    <button onclick="showSection('todo')">
+      <iconify-icon icon="fluent:check-20-filled" width="24" height="24"></iconify-icon>
+      <span>Todo List</span>
+    </button>
+    <button onclick="showSection('invoice')">
+      <iconify-icon icon="mingcute:paper-fill" width="24" height="24"></iconify-icon>
+      <span>Invoice</span>
+    </button>
+    <button onclick="showSection('cheques')">
+      <iconify-icon icon="fluent:money-hand-20-filled" width="24" height="24"></iconify-icon>
+      <span>Cheques</span>
+    </button>
+    <button onclick="showSection('history')">
+      <iconify-icon icon="mdi:history" width="24" height="24"></iconify-icon>
+      <span>History</span>
+    </button>
+  </nav>
+
+  <div id="showNavBtn" class="showNavBtn" onclick="showNav()">
+    <iconify-icon id="showNavBtn_Icon" style="transform: rotate(0);" icon="solar:arrow-left-bold-duotone" width="24" height="24" style="color: #606060"></iconify-icon>
+  </div>
+
+  <nav id="nav" class="mobilescreenNav">
+    <button onclick="showSection('cost')">
+      <iconify-icon icon="streamline-ultimate:tag-dollar-bold" width="18" height="18"></iconify-icon>
+      <span>Cost estimate</span>
+    </button>
+    <button onclick="showSection('customers')">
+      <iconify-icon icon="solar:user-bold" width="24" height="24"></iconify-icon>
+      <span>Customers</span>
+    </button>
+    <button onclick="showSection('inventory')">
+      <iconify-icon icon="bi:house-add-fill" width="24" height="24"></iconify-icon>
+      <span>Warehouse</span>
+    </button>
+    <button onclick="showSection('todo')">
+      <iconify-icon icon="fluent:check-20-filled" width="24" height="24"></iconify-icon>
+      <span>Todo List</span>
+    </button>
+    <button onclick="showSection('invoice')">
+      <iconify-icon icon="mingcute:paper-fill" width="24" height="24"></iconify-icon>
+      <span>Invoice</span>
+    </button>
+    <button onclick="showSection('cheques')">
+      <iconify-icon icon="fluent:money-hand-20-filled" width="24" height="24"></iconify-icon>
+      <span>Cheques</span>
+    </button>
+    <button onclick="showSection('history')">
+      <iconify-icon icon="mdi:history" width="24" height="24"></iconify-icon>
+      <span>History</span>
+    </button>
+  </nav>
+
+  <section id="cost">
+    <h2>Cost Estimate</h2>
+    <span class="flexStyler">
+      <input id="cost1" placeholder="Cost One...">
+      <input id="cost2" placeholder="Cost Two...">
+      <input id="cost3" placeholder="Cost Three...">
+      <input id="cost4" placeholder="Cost Four...">
+      <input id="cost5" placeholder="Cost Five...">
+      <input id="cost6" placeholder="Cost Six...">
+      <input id="cost7" placeholder="Cost Seven...">
+      <input id="cost8" placeholder="Cost Eight...">
+      <input id="cost9" placeholder="Cost Nine...">
+      <input id="cost10" placeholder="Cost Ten...">
+      <input id="cost11" placeholder="Cost Eleven...">
+      <input id="cost12" placeholder="Cost Twelve...">
+      <input id="cost13" placeholder="Cost Thirteen...">
+      <input id="cost14" placeholder="Cost Fourteen...">
+      <input id="cost15" placeholder="Cost Fifteen...">
+      <input id="cost16" placeholder="Cost Sixteen...">
+      <input id="cost17" placeholder="Cost Seventeen...">
+      <input id="cost18" placeholder="Cost Eighteen...">
+      <button onclick="calcCableCost()">Calculate</button>
+    </span>
+    <p id="result"></p>
+  </section>
+
+  <section id="customers" style="display:none;">
+    <h2>Customers Management</h2>
+    <span class="flexStyler">
+      <input id="customerFullName" placeholder="Customer Full Name...">
+      <select id="customerType">
+        <option value="Buyer">Buyer</option>
+        <option value="Seller">Seller</option>
+      </select>
+      <input id="customerPhone" placeholder="Phone Number">
+      <input id="customerAddress" placeholder="Address">
+      <input id="customerDebt" placeholder="Debt (Toman)" type="number">
+      <button id="addCustomerBtn">Add Customer</button>
+    </span>
+    <ul id="customerList"></ul>
+  </section>
+
+  <section id="inventory" style="display:none;">
+    <h2>Warehouse</h2>
+    <span class="flexStyler">
+      <input id="productName" placeholder="Product Name">
+      <input id="productCount" placeholder="Quantity">
+      <input id="productPrice" placeholder="Purchase Price">
+      <button onclick="addProduct()">Add</button>
+    </span>
+    <ul id="productList"></ul>
+  </section>
+
+  <section id="todo" style="display:none;">
+    <h2>Todo List</h2>
+    <span class="flexStyler">
+      <input id="todoTask" placeholder="Task">
+      <input id="todoDate" type="date">
+      <button onclick="addTodo()">Add</button>
+    </span>
+    <ul id="todoList"></ul>
+  </section>
+
+  <section id="invoice" style="display:none;">
+    <h2>Sales Invoice</h2>
+    <span class="flexStyler">
+      <input id="buyerName" placeholder="Buyer Name">
+      <input id="buyerPhone" placeholder="Phone Number">
+      <input id="buyerAddress" placeholder="Buyer Address">
+    </span>
+    <hr>
+    <table id="invoiceTable">
+      <thead>
+        <tr>
+          <th style="border-radius: 0 13px 13px 0;">Item</th>
+          <th style="background: #292929;">Quantity</th>
+          <th>Unit Price</th>
+          <th style="background: #292929;">Total Price</th>
+          <th style="border-radius: 13px 0 0 13px;border:none !important">Delete</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <span id="factor_addProduct">
+      <button style="margin-top: 1rem; padding: 14px 33px; background: #219126; box-shadow: 0 0 12px #00ff005e; border-radius: 120rem !important;" onclick="addInvoiceRow()">Add Row</button>
+    </span>
+    <p id="totalAmount"></p>
+    <p id="totalProfit"></p>
+    <span id="factor_CTA">
+      <button onclick="finalizeInvoice()">Submit Invoice</button>
+      <button onclick="downloadInvoicePDF()">Download PDF</button>
+    </span>
+  </section>
+
+  <section id="cheques" style="display:none;">
+    <h2>Cheques Management</h2>
+    <span class="flexStyler">
+      <input id="chequeNumber" placeholder="Cheque Number">
+      <input id="chequeAmount" placeholder="Amount (Toman)" type="number">
+      <select id="chequeType">
+        <option value="Received">Received</option>
+        <option value="Paid">Paid</option>
+      </select>
+      <input id="chequePerson" placeholder="Person Name">
+      <button onclick="addCheque()">Add Cheque</button>
+    </span>
+    <ul id="chequeList"></ul>
+  </section>
+
+  <section id="history" style="display:none;">
+    <h2>Payment History</h2>
+    <div class="flexStyler">
+      <input id="historyName" placeholder="Customer Name">
+      <input id="historyPhone" placeholder="Phone Number">
+      <input id="historyAmount" placeholder="Paid Amount" type="number">
+      <input id="historyReason" placeholder="Payment Reason">
+      <button style="margin-top: 1rem;" onclick="addManualHistory()">Add Payment</button>
+    </div>
+    <hr>
+    <ul id="historyList"></ul>
+  </section>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.7.0/jspdf.plugin.autotable.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
